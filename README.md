@@ -110,3 +110,35 @@ My personal developer portfolio — clean UI, smooth UX, showcasing projects and
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1a2e,100:8b1e3f&height=100&section=footer" />
 </div>
+
+name: Generate Snake Animation
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"    # runs every 6 hours
+  workflow_dispatch: {}       # lets you trigger it manually
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate snake game from GitHub contribution grid
+        uses: Platane/snk@v3
+        with:
+          github_user_name: Binusha25Liyanage
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Push output to the "output" branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
